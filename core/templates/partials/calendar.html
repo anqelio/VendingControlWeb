@@ -1,0 +1,41 @@
+{% load static %}
+<div class="header-screen">
+    <h2>ООО Торговые Автоматы</h2>
+    <h3 class="bar">ТА</h3>
+</div>
+<div class="calendar-container">
+    <div class="title">
+        <h1>Календарь обслуживания</h1>
+    </div>
+    <div class="calendar-modes">
+        <button class="mode-btn active" data-mode="all">Все ТА</button>
+        <button class="mode-btn" data-mode="single">Один ТА</button>
+        <select class="ta-filter" style="display: none;">
+            <option value="">Выберите ТА</option>
+        </select>
+    </div>
+    <div class="calendar-periods">
+        <button class="period-btn active" data-period="month">Неделя/Месяц</button>
+        <button class="period-btn" data-period="year">Год</button>
+    </div>
+    <div class="calendar-header">
+        <button class="nav-btn" id="prev-period">‹</button>
+        <div class="period-title" id="period-title">Февраль 2026</div>
+        <button class="nav-btn" id="next-period">›</button>
+    </div>
+    <div id="calendar-display"></div>
+    <div class="legend">
+        <div class="legend-item">
+            <div class="color-dot green"></div>
+            <span>Плановое ТО</span>
+        </div>
+        <div class="legend-item">
+            <div class="color-dot yellow"></div>
+            <span>Скоро ТО (до 5 дней)</span>
+        </div>
+        <div class="legend-item">
+            <div class="color-dot red"></div>
+            <span>Просрочено</span>
+        </div>
+    </div>
+</div>

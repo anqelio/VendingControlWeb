@@ -1,0 +1,59 @@
+{% load static %}
+<div class="header-screen">
+    <h2>ООО Торговые Автоматы</h2>
+    <h3 class="bar">ТА</h3>
+</div>
+<div class="main-screen">
+    <h3>Загрузка данных о торговых аппаратах</h3>
+    <div class="part-one">
+    <div class="upload-section">
+            <div class="file-upload-container" id="dropArea">
+                <div class="upload-icon">📄</div>
+                <h3 style="color: black;">Перетащите файл сюда или нажмите для выбора</h3>
+                <p>Поддерживаются файлы формата .xlsx и .csv</p>                    
+                <input type="file" id="fileInput" class="file-input" accept=".xlsx,.csv">
+                <label for="fileInput" class="file-label">Выбрать файл</label>
+                <div class="file-info">
+                    <p>Максимальный размер файла: 10MB</p>
+                </div>
+                    
+                <div class="selected-file" id="selectedFile">
+                    Выбран файл: <span class="file-name" id="fileName"></span>
+                    <span id="fileSize"></span>
+                </div>
+            </div>
+            <div class="requirements">
+                <h4>Требования к файлу:</h4>
+                <ul>
+                    <li>Формат файла: .xlsx или .csv</li>
+                    <li>Должны присутствовать как минимум 6 полей (machine_id, name_machine, address, model, serial_number, producer)</li>
+                    <li>Корректные значения в соответствующих полях</li>
+                    <li>Отсутствие дублирования с уже существующими в системе данными</li>
+                </ul>
+                <p>При ошибках система укажет на проблемные строки.</p>
+            </div>
+            <div class="actions">
+                <button class="btn btn-primary" id="uploadBtn" disabled>Загрузить данные</button>
+                <button class="btn btn-secondary" id="resetBtn">Сбросить</button>
+            </div>
+        </div>
+    </div>
+    <div class="part-two">
+        <div class="loading" id="loadingIndicator">
+            <div class="spinner"></div>
+            <p>Проверка файла и загрузка данных...</p>
+        </div>
+        <div class="status-bar" id="statusBar"></div>
+        <div class="validation-results" id="validationResults">
+            <div class="success-message" id="successMessage">
+                <h4>✓ Проверка пройдена успешно!</h4>
+                <p>Файл соответствует всем требованиям. Данные успешно загружены в систему.</p>
+            </div>
+            <div class="error-message" id="errorMessage">
+                <h4>✗ Обнаружены ошибки при проверке файла</h4>
+                <p>Пожалуйста, исправьте следующие ошибки и попробуйте снова:</p>
+            </div>
+            <div class="error-list" id="errorList"></div>
+        </div>
+    </div>
+</div>

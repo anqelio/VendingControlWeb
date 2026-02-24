@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <title>ТА</title>
+    {% block styles %}
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vending_machines.css' %}">
+    <link rel="stylesheet" href="{% static 'css/calendar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/work_schedule.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="icon" href="{% static 'img/vending-machine.png' %}">
+    {% endblock %}
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="{% static 'img/vending-machine.png' %}" alt="vending-machine">
+        </div>
+        <div class="admin-panel">
+            <div class="line">
+                <img src="{% static 'img/Line 1.png' %}" alt="line">
+            </div>
+            <div class="change-language">
+                <button>Сменить язык</button>
+            </div>
+        </div>
+    </header>
+    <div class="languages">
+        <div class="title-language">
+            <h1>Смена языка - Русский</h1>
+        </div>
+        <div class="btn-languages">
+            <button>Русский</button>
+            <button>English</button>
+        </div>
+    </div>   
+    <main>
+        <div class="navigation">
+            <div class="nav">
+                <h3>Навигация</h3>
+                <img class="burger-menu" src="{% static '/img/Group 2.png' %}" alt="burger">
+            </div>
+            <div class="list">
+                <ul>
+                    <li>
+                        <div class="nav-info">
+                            <a href="{% url 'machines' %}"><h3>ТА</h3></a>
+                       </div>
+                    </li>
+                    <li>
+                        <div class="nav-info">
+                            <a href="{% url 'calendar' %}"><h3>Календарь обслуживания</h3></a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="nav-info">
+                            <a href="{% url 'schedule' %}"><h3>График работ</h3></a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="screen">
+            {% if active_view == 'machines' %}
+            <div class="machines">
+                {% include 'partials/machines.html' %}
+            </div>
+            {% elif active_view == 'calendar' %}
+            <div class="calendar">
+                {% include 'partials/calendar.html' %}
+            </div>
+            {% elif active_view == 'schedule' %}
+            <div class="schedule">
+                {% include 'partials/schedule.html' %}
+            </div>
+            {% endif %}
+        </div>
+    </main>
+    <footer></footer>
+    {% block extra_js %}
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/vending_machines.js' %}"></script>
+    <script src="{% static 'js/calendar.js' %}"></script>
+    <script src="{% static 'js/schedule.js' %}"></script>
+    {% endblock %}
+</body>
+</html>
